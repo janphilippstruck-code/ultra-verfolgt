@@ -5,16 +5,12 @@
 
 export const EVENT_DATE_ISO = "2026-09-20";
 export const EVENT_DATE_LONG = "20. SEPTEMBER 2026";
-export const EVENT_DATE_SHORT = "20.09.2026";
 export const EVENT_REGION = "SAUERLAND";
 
-/** 20.09.2026, 08:00 Uhr Europe/Berlin (UTC+2) */
-export const EVENT_START_UTC = Date.UTC(2026, 8, 20, 6, 0, 0);
-/** 20.09.2026, 16:00 Uhr Europe/Berlin (UTC+2) */
-export const EVENT_END_UTC = Date.UTC(2026, 8, 20, 14, 0, 0);
-
 export const SITE_URL = "https://ultraverfolgt.xn--ballonlufer-r8a.de";
-export const OG_IMAGE = `${SITE_URL}/social/ultra-verfolgt-og.jpg`;
+export const OG_IMAGE = `${SITE_URL}/social/ultra-verfolgt-folge-1.jpg`;
+export const OG_IMAGE_ALT =
+  "Standbild aus Folge 1: Zwei Teilnehmer mit Tarnkopftüchern ducken sich im Wald hinter einem gefällten Baumstamm.";
 
 export const BALLONLAEUFER = {
   label: "Ein Projekt von Ballonläufer",
@@ -26,58 +22,47 @@ export const SITE = {
   name: "Ultra Verfolgt",
   claim: "Gejagt bis ins Ziel",
   fullName: "ULTRA VERFOLGT – GEJAGT BIS INS ZIEL",
-  title: "Ultra Verfolgt – Gejagt bis ins Ziel",
+  title: "Ultra Verfolgt | Folge 1",
   description:
-    "Drei Laufteams, ein Sucher-Team, acht Stunden und ein gemeinsames Ziel. Ultra Verfolgt ist ein taktisches Lauf- und Verfolgungsspiel im Sauerland.",
-  ogTitle: "Ultra Verfolgt – Gejagt bis ins Ziel",
+    "Drei Laufteams, ein Suchteam und kein vorgeschriebener Weg. Die erste Folge kommt demnächst auf YouTube.",
+  ogTitle: "Ultra Verfolgt | Folge 1",
   ogDescription:
-    "Drei Teams. Acht Stunden. Ein Ziel. Die erste Jagd beginnt am 20. September 2026.",
+    "Drei Laufteams, ein Suchteam und kein vorgeschriebener Weg. Die erste Folge kommt demnächst auf YouTube.",
   logoAlt: "Ultra Verfolgt – Gejagt bis ins Ziel",
 };
 
 export const NAV_LINKS = [
   { label: "Konzept", href: "#konzept" },
   { label: "Der Weg", href: "#der-weg" },
-  { label: "Season 1", href: "#season-1" },
   { label: "Season 2", href: "#season-2" },
-  { label: "Intern", href: "#intern" },
 ];
 
-export const NAV_HIGHLIGHT = { label: EVENT_DATE_SHORT, href: "#start" };
+export const NAV_HIGHLIGHT = { label: "FOLGE 1", href: "#season-1" };
 
 export const HERO = {
-  kicker: `${EVENT_DATE_LONG} · ${EVENT_REGION}`,
-  headline: "DREI TEAMS. ACHT STUNDEN. EIN ZIEL.",
-  lead: "Ein taktisches Lauf- und Verfolgungsspiel, bei dem der kürzeste Weg nicht immer der sicherste ist.",
-  cta: "DIE JAGD ENTDECKEN",
-  ctaHref: "#konzept",
+  kicker: "SEASON 1 · PILOTFILM",
+  headline: "DIE ERSTE JAGD IST GELAUFEN.",
+  lead: "Folge 1 kommt demnächst auf YouTube.",
+  cta: "ZUR ERSTEN FOLGE",
+  ctaHref: "#season-1",
 };
 
-export const COUNTDOWN = {
-  label: "DIE ERSTE JAGD BEGINNT IN",
-  running: "DIE JAGD LÄUFT.",
-  finished: "DIE ERSTE JAGD IST GESCHICHTE.",
-  units: { days: "TAGE", hours: "STUNDEN", minutes: "MINUTEN", seconds: "SEKUNDEN" },
-};
-
-export const EXPERIMENT = {
-  eyebrow: "SEASON 1 // DOKUMENTATION",
-  heading: "DAS EXPERIMENT WIRD FESTGEHALTEN.",
-  paragraphs: [
-    "Was passiert, wenn sechs Läufer ihren eigenen Weg wählen – und ein Team alles daransetzt, sie wiederzufinden?",
-    "Bei der ersten Ausgabe von Ultra Verfolgt sind die Kameras dabei.",
-  ],
-  bullets: ["Bei den Läufern.", "Bei den Suchern.", "Unterwegs.", "Und aus verschiedenen Perspektiven."],
+export const EPISODE = {
+  eyebrow: "SEASON 1 // FOLGE 1",
+  heading: "DER PILOTFILM.",
+  status: "DEMNÄCHST AUF YOUTUBE",
+  text: "Drei Laufteams, ein Suchteam, kein vorgeschriebener Weg. Folge 1 zeigt den Start und die ersten Pings aus beiden Perspektiven.",
   closing: ["Keine zweite Chance.", "Keine nachgestellten Entscheidungen."],
-  final: "Acht Stunden Jagd – aus beiden Perspektiven.",
+  image: "/social/ultra-verfolgt-folge-1.jpg",
+  imageAlt: OG_IMAGE_ALT,
+  imageCaption: "Standbild aus Folge 1",
 };
 
 export const SEASON2 = {
-  eyebrow: "SEASON 2 // WINTER 2026",
-  heading: "DIE ERSTE JAGD IST ERST DER ANFANG.",
+  eyebrow: "SEASON 2 // INTERESSE",
+  heading: "DIE ERSTE JAGD WAR ERST DER ANFANG.",
   paragraphs: [
-    "Eine zweite Ausgabe von Ultra Verfolgt ist für November / Dezember 2026 geplant.",
-    "Du möchtest beim nächsten Mal selbst auf der Flucht sein – oder die Jagd aufnehmen?",
+    "Ein Termin steht noch nicht fest. Wenn du als Läufer oder Sucher dabei sein möchtest, kannst du unverbindlich dein Interesse anmelden.",
   ],
   cta: "UNVERBINDLICH INTERESSE ANMELDEN",
   consent:
@@ -91,16 +76,6 @@ export const SEASON2 = {
     "Deine Interessenbekundung ist eingegangen.",
     "Dies ist noch keine Anmeldung oder Startplatzzusage.",
     "Wir melden uns, sobald Season 2 konkreter wird.",
-  ],
-};
-
-export const INTERN = {
-  eyebrow: "INTERN // SEASON 1",
-  heading: "NUR FÜR DIE TEILNEHMER DER ERSTEN JAGD",
-  text: "Dieser Bereich ist ausschließlich für die Teilnehmer der ersten Jagd bestimmt.",
-  links: [
-    { label: "LÄUFER-BRIEFING", to: "/briefing/laeufer" as const },
-    { label: "SUCHER-BRIEFING", to: "/briefing/sucher" as const },
   ],
 };
 
@@ -138,18 +113,20 @@ export type TimelineStation = {
 };
 
 export const TIMELINE: {
+  eyebrow: string;
   heading: string;
   intro: string;
   stations: TimelineStation[];
 } = {
-  heading: "DER WEG BIS ZUR ERSTEN JAGD",
-  intro: "Das Projekt nimmt Schritt für Schritt Gestalt an.",
+  eyebrow: "02 — Rückblick",
+  heading: "DER WEG ZUR ERSTEN JAGD",
+  intro: "So nahm das Projekt Schritt für Schritt Gestalt an.",
   stations: [
     {
       date: "JULI 2026",
-      title: "DIE IDEE NIMMT FORM AN",
+      title: "DIE IDEE NAHM FORM AN",
       paragraphs: [
-        "Das Spielkonzept steht. Laufteams und Sucher werden zusammengestellt, erste Rollen verteilt und der Ablauf der Jagd weiterentwickelt.",
+        "Das Spielkonzept stand. Laufteams und Sucher wurden zusammengestellt, erste Rollen verteilt und der Ablauf der Jagd weiterentwickelt.",
       ],
       marker: "past",
     },
@@ -157,26 +134,25 @@ export const TIMELINE: {
       date: "AUGUST 2026",
       title: "STRECKEN, TAKTIK UND TESTS",
       paragraphs: [
-        "Startpunkte, Zielgebiet und mögliche Routen werden überprüft. Gleichzeitig werden Standort-Pings, Checkpoints, Joker und die Spielmechanik unter realistischen Bedingungen getestet.",
+        "Startpunkte, Zielgebiet und mögliche Routen wurden überprüft. Gleichzeitig wurden Standort-Pings, Checkpoints, Joker und die Spielmechanik unter realistischen Bedingungen getestet.",
       ],
       marker: "past",
     },
     {
       date: "SEPTEMBER 2026",
-      title: "DIE TEAMS STEHEN BEREIT",
+      title: "DIE TEAMS STANDEN BEREIT",
       paragraphs: [
-        "Die letzten Details werden festgelegt. Laufteams und Sucher erhalten ihre Briefings, die Technik wird vorbereitet und alles wird für den ersten Pilotlauf zusammengeführt.",
+        "Die letzten Details wurden festgelegt. Laufteams und Sucher erhielten ihre Briefings, die Technik wurde vorbereitet und alles für den ersten Pilotlauf zusammengeführt.",
       ],
-      marker: "current",
-      badge: "WIR SIND HIER",
+      marker: "past",
     },
     {
       date: EVENT_DATE_LONG,
-      title: "DIE ERSTE JAGD BEGINNT",
+      title: "DIE ERSTE JAGD",
       paragraphs: [
-        "Drei Laufteams machen sich auf den Weg.",
-        "Das Sucher-Team nimmt die Verfolgung auf.",
-        "Acht Stunden später steht fest, welche Teams ihr Ziel erreicht haben – und welche vorher gefunden wurden.",
+        "Drei Laufteams machten sich auf den Weg.",
+        "Das Sucher-Team nahm die Verfolgung auf.",
+        "Wie die Jagd ausging, wird hier nicht verraten.",
       ],
       marker: "finish",
     },
@@ -210,9 +186,11 @@ export const FEATURES_SECTION = {
 
 
 export const OUTRO = {
-  heading: "DIE ERSTE JAGD BEGINNT",
-  date: EVENT_DATE_LONG,
-  note: "Weitere Informationen folgen.",
+  eyebrow: `PILOTLAUF · ${EVENT_DATE_LONG} · ${EVENT_REGION}`,
+  heading: "DIE ERSTE JAGD IST GELAUFEN.",
+  note: "Folge 1 kommt demnächst auf YouTube.",
+  cta: "ZUR ERSTEN FOLGE",
+  ctaHref: "#season-1",
 };
 
 export const CONTACT = {

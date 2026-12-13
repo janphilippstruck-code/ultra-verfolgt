@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/Logo";
 import { MapPin, RoutePath } from "@/components/RoutePath";
 import { Reveal } from "@/components/Reveal";
-import { Countdown } from "@/components/Countdown";
 import { Season2Form } from "@/components/Season2Form";
 import {
-  EXPERIMENT,
+  EPISODE,
   FEATURES_SECTION,
   HERO,
-  INTERN,
   KONZEPT,
   OUTRO,
   SEASON2,
@@ -93,8 +90,6 @@ export function Hero() {
         >
           {HERO.cta}
         </a>
-
-        <Countdown className="mt-10 w-full sm:mt-14" />
       </div>
 
       <ScrollHint />
@@ -179,7 +174,7 @@ export function Timeline() {
     >
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <p className="eyebrow">02 — Vorbereitung</p>
+          <p className="eyebrow">{TIMELINE.eyebrow}</p>
           <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold sm:text-5xl lg:text-6xl">
             {TIMELINE.heading}
           </h2>
@@ -201,7 +196,7 @@ export function Timeline() {
           />
           <span
             aria-hidden="true"
-            className="absolute left-[13px] top-2 h-[50%] w-px bg-primary lg:hidden"
+            className="absolute left-[13px] top-2 bottom-2 w-px bg-primary/60 lg:hidden"
           />
           {/* Fortschritt Desktop */}
           <span
@@ -210,7 +205,7 @@ export function Timeline() {
           />
           <span
             aria-hidden="true"
-            className="absolute left-0 top-[14px] hidden h-px w-[37.5%] bg-primary lg:block"
+            className="absolute left-0 top-[14px] hidden h-px w-full bg-primary/60 lg:block"
           />
 
           {TIMELINE.stations.map((s, i) => (
@@ -454,24 +449,28 @@ export function Outro() {
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6">
         <MapPin className="h-8 w-8 text-primary" />
         <Reveal>
-          <h2 className="mt-5 font-display text-3xl font-bold sm:text-5xl lg:text-6xl">
+          <p className="eyebrow mt-5 text-primary">{OUTRO.eyebrow}</p>
+          <h2 className="mt-4 font-display text-[2.4rem] font-bold leading-[0.95] sm:text-6xl lg:text-7xl">
             {OUTRO.heading}
           </h2>
-          <p className="mt-5 font-display text-[2.8rem] font-bold leading-none text-primary sm:text-7xl lg:text-8xl">
-            {OUTRO.date}
-          </p>
-          <p className="mt-6 text-base text-muted-foreground">{OUTRO.note}</p>
+          <p className="mt-6 text-base text-muted-foreground sm:text-lg">{OUTRO.note}</p>
+          <a
+            href={OUTRO.ctaHref}
+            className="mt-8 inline-flex min-h-[48px] items-center justify-center rounded-sm border border-primary px-7 font-display text-lg font-semibold uppercase tracking-[0.14em] text-foreground transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
+          >
+            {OUTRO.cta}
+          </a>
         </Reveal>
       </div>
     </section>
   );
 }
 
-export function Experiment() {
+export function Episode() {
   return (
     <section
       id="season-1"
-      className="relative overflow-hidden border-t border-border/50 bg-[#0c0e12] py-16 sm:py-24 lg:py-32"
+      className="relative overflow-hidden border-t border-border/50 bg-[#0c0e12] py-16 sm:py-24 lg:py-28"
     >
       <div aria-hidden="true" className="grid-lines absolute inset-0 opacity-25" />
       <div
@@ -479,61 +478,46 @@ export function Experiment() {
         className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_40%,transparent_0%,#0c0e12_100%)]"
       />
 
-      {/* Dezente Filmframe-Ecken */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-4 hidden sm:block">
-        <span className="absolute left-0 top-0 h-8 w-8 border-l border-t border-border/70" />
-        <span className="absolute right-0 top-0 h-8 w-8 border-r border-t border-border/70" />
-        <span className="absolute bottom-0 left-0 h-8 w-8 border-b border-l border-border/70" />
-        <span className="absolute bottom-0 right-0 h-8 w-8 border-b border-r border-border/70" />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6">
-        <Reveal>
-          <p className="flex items-center gap-2 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-primary">
-            <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-primary" />
-            REC
-            <span className="text-muted-foreground">· {EXPERIMENT.eyebrow}</span>
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-bold sm:text-5xl lg:text-6xl">
-            {EXPERIMENT.heading}
-          </h2>
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+        <Reveal className="lg:col-span-7">
+          <figure className="relative">
+            <img
+              src={EPISODE.image}
+              alt={EPISODE.imageAlt}
+              width={1200}
+              height={630}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full rounded-sm border border-border/60"
+            />
+            {/* Dezente Filmframe-Ecken */}
+            <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 h-6 w-6 border-l border-t border-primary/70" />
+            <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-2 h-6 w-6 border-b border-r border-primary/70" />
+            <figcaption className="mt-3 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              {EPISODE.imageCaption}
+            </figcaption>
+          </figure>
         </Reveal>
 
-        <div className="mt-8 flex flex-col gap-6 sm:mt-12">
-          {EXPERIMENT.paragraphs.map((p) => (
-            <Reveal key={p}>
-              <p className="max-w-[58ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-                {p}
+        <Reveal className="lg:col-span-5">
+          <p className="eyebrow text-primary">{EPISODE.eyebrow}</p>
+          <h2 className="mt-3 font-display text-4xl font-bold sm:text-5xl lg:text-6xl">
+            {EPISODE.heading}
+          </h2>
+          <p className="mt-5 inline-flex items-center gap-2 border border-primary px-2.5 py-1 font-display text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+            {EPISODE.status}
+          </p>
+          <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {EPISODE.text}
+          </p>
+          <div className="mt-6 border-l-2 border-primary pl-5">
+            {EPISODE.closing.map((c) => (
+              <p key={c} className="font-display text-xl uppercase tracking-[0.04em] sm:text-2xl">
+                {c}
               </p>
-            </Reveal>
-          ))}
-
-          <Reveal>
-            <ul className="flex flex-col gap-2 border-l-2 border-primary pl-5">
-              {EXPERIMENT.bullets.map((b) => (
-                <li key={b} className="font-display text-xl uppercase tracking-[0.04em] sm:text-2xl">
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal>
-            <div className="flex flex-col gap-1">
-              {EXPERIMENT.closing.map((c) => (
-                <p key={c} className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  {c}
-                </p>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal>
-            <p className="font-display text-2xl font-bold uppercase leading-tight text-primary sm:text-4xl">
-              {EXPERIMENT.final}
-            </p>
-          </Reveal>
-        </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -568,38 +552,6 @@ export function Season2() {
         <div id="season-2-form" className="scroll-mt-28">
           <Season2Form />
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function Intern() {
-  return (
-    <section
-      id="intern"
-      className="relative border-t border-border/50 py-14 sm:py-20"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal>
-          <p className="eyebrow text-primary">{INTERN.eyebrow}</p>
-          <h2 className="mt-3 max-w-[22ch] font-display text-2xl font-bold sm:text-4xl">
-            {INTERN.heading}
-          </h2>
-          <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-muted-foreground">
-            {INTERN.text}
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            {INTERN.links.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className="inline-flex min-h-[52px] items-center justify-center rounded-sm border border-primary px-6 font-display text-lg font-semibold uppercase tracking-[0.12em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );

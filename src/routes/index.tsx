@@ -2,16 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
-  Experiment,
+  Episode,
   Hero,
-  Intern,
   JagdFeatures,
   Konzept,
   Outro,
   Season2,
   Timeline,
 } from "@/components/sections";
-import { OG_IMAGE, SITE, SITE_URL } from "@/content/site";
+import { OG_IMAGE, OG_IMAGE_ALT, SITE, SITE_URL } from "@/content/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,8 +24,15 @@ export const Route = createFileRoute("/")({
       { property: "og:locale", content: "de_DE" },
       { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE.ogTitle },
+      { name: "twitter:description", content: SITE.ogDescription },
       { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
@@ -39,14 +45,12 @@ function Index() {
       <SiteHeader />
       <main>
         <Hero />
+        <Episode />
         <Konzept />
         <Timeline />
         <JagdFeatures />
-        <Experiment />
         <Season2 />
-        <Intern />
         <Outro />
-
       </main>
       <SiteFooter />
     </>
